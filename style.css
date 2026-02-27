@@ -1,0 +1,386 @@
+/* --- VARIÁVEIS DE CORES BASEADAS NO SEU LOGO --- */
+:root {
+    --cor-fundo: #FCFBF5; /* Fundo creme claro do logo */
+    --cor-texto: #333333; /* Cinza escuro para facilitar a leitura */
+    --cor-destaque: #C11E1E; /* Vermelho escuro/bordô do logo */
+    --cor-branco: #FFFFFF;
+}
+
+/* --- RESET BÁSICO --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+}
+
+html {
+    scroll-padding-top: 140px; /* Garante que a rolagem pára antes do título ficar escondido debaixo do menu */
+}
+
+/* --- NOVO CABEÇALHO ESTILO REFERÊNCIA --- */
+.header-avancado {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+/* Faixa de Cima (Amarela na Rizzo, mas vamos usar um tom que combine com a Bella Sampaio) */
+.header-top {
+    background-color: #FDF9EC; /* Fundo creme escuro baseado no teu logo */
+    display: flex;
+    justify-content: space-between; /* Espalha logo, pesquisa e botões */
+    align-items: center;
+    padding: 10px 5%;
+}
+
+.header-top .logo img {
+    height: 100px;
+}
+
+/* --- TÍTULO DO CABEÇALHO (SUBSTITUIU A PESQUISA) --- */
+.titulo-header {
+    flex-grow: 1; /* Faz o título ocupar o espaço vazio entre a logo e o botão do WhatsApp */
+    text-align: center; /* Centraliza o texto perfeitamente */
+    margin: 0 20px;
+}
+
+.titulo-header h2 {
+    color: var(--cor-destaque); /* Usa o vermelho da tua logo */
+    font-size: 2rem; /* Tamanho da letra */
+    margin-bottom: 0; /* Remove a margem padrão para não empurrar o layout */
+    text-transform: uppercase; /* Deixa tudo em MAIÚSCULAS para dar um ar mais profissional */
+    letter-spacing: 2px; /* Dá um espacinho elegante entre as letras */
+}
+
+/* --- AJUSTE PARA O TELEMÓVEL --- */
+/* (Vai até ao final do teu CSS e adiciona esta regra dentro do teu @media) */
+@media (max-width: 768px) {
+    .titulo-header h2 {
+        font-size: 1.4rem; /* Diminui a letra no telemóvel para não quebrar a linha */
+    }
+}
+
+.icones-atendimento a {
+    text-decoration: none;
+    color: var(--cor-destaque); /* Vermelho do teu logo */
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Faixa de Baixo (Menu) */
+.header-bottom {
+    background-color: var(--cor-destaque); /* Fundo vermelho do teu logo */
+}
+
+.header-bottom ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 12px 0;
+    margin: 0;
+}
+
+.header-bottom a {
+    color: var(--cor-branco); /* Letras brancas para destacar no fundo vermelho */
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase; /* Deixa todas as letras MAIÚSCULAS */
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+.header-bottom a:hover {
+    color: #FDF9EC; /* Fica creme quando passa o rato */
+}
+
+/* Ajuste rápido para telemóveis */
+@media (max-width: 768px) {
+    .header-top {
+        flex-direction: column;
+        gap: 15px;
+    }
+    .barra-pesquisa {
+        width: 100%;
+        max-width: 100%;
+    }
+    .header-bottom ul {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}
+
+/* --- ESTILOS GERAIS (BOTÕES E CONTAINERS) --- */
+.container {
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto; /* Centraliza o conteúdo no ecrã */
+    text-align: center;
+}
+
+h2 {
+    color: var(--cor-destaque);
+    margin-bottom: 30px;
+    font-size: 2rem;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--cor-destaque);
+    color: var(--cor-branco);
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: background 0.3s;
+}
+
+.btn:hover {
+    background-color: #630d0d; /* Cor um pouco mais escura quando passa o rato */
+}
+
+.btn-insta {
+    background-color: #E1306C; /* Cor do Instagram */
+}
+
+.btn-insta:hover {
+    background-color: #881b40;
+}
+
+/* --- SECÇÃO INÍCIO (HERO) - LADO A LADO --- */
+.hero {
+    padding: 60px 20px;
+     background-color: #ffc7da; /* Fundo rosa vibrante para destacar a secção de início */
+}
+
+.hero-content {
+    display: flex; /* Esta é a magia que coloca os itens lado a lado */
+    align-items: center; /* Centraliza a foto e o texto na vertical */
+    justify-content: space-between;
+    gap: 50px; /* Cria um espaço de respiro entre a foto e o texto */
+    max-width: 1000px;
+    margin: 0 auto; /* Centraliza toda a secção na tela */
+}
+
+/* Lado Esquerdo */
+.hero-imagem-container {
+    flex: 1; /* Diz para a caixa ocupar 50% do espaço */
+    max-width: 400px; /* Impede que a foto fique gigante em telas muito largas */
+}
+
+.hero-image {
+    width: 100%;
+    height: auto;
+    border-radius: 20px;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15); /* Sombra elegante */
+    object-fit: cover;
+}
+
+/* Lado Direito */
+.hero-texto {
+    flex: 1; /* Ocupa os outros 50% do espaço */
+    text-align: left; /* Alinha o texto à esquerda para facilitar a leitura */
+}
+
+.hero-texto h1 {
+    color: var(--cor-destaque);
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.descricao-bella {
+    font-size: 1.15rem;
+    color: var(--cor-texto);
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* Transformamos os parágrafos antigos numa lista sem bolinhas para ficar mais limpo */
+.infos-praticas {
+    list-style: none;
+    margin-bottom: 30px;
+    padding: 0;
+}
+
+.infos-praticas li {
+    font-size: 1.1rem;
+    margin-bottom: 10px;
+    color: var(--cor-texto);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+/* --- RESPONSIVIDADE PARA TELEMÓVEIS --- */
+/* (Se você já tem uma área @media no final do arquivo, coloque isso dentro dela) */
+@media (max-width: 768px) {
+    .hero-content {
+        flex-direction: column; /* Coloca a foto em cima e o texto em baixo no celular */
+        text-align: center;
+        gap: 30px;
+    }
+    
+    .hero-texto {
+        text-align: center; /* Volta a centralizar o texto no celular */
+    }
+
+    .infos-praticas li {
+        justify-content: center; /* Centraliza os ícones no celular */
+    }
+}
+
+/* --- CARROSSEL INFINITO (NOVA ESTRUTURA) --- */
+.carrossel-wrapper {
+    width: 100%;
+    overflow: hidden; /* Esconde os bolos que estão fora da tela */
+    padding: 20px 0; /* Espaço para a sombra dos cartões não cortar */
+}
+
+.carrossel-track {
+    display: flex;
+    gap: 30px;
+    width: max-content; /* Faz a pista ter a largura exata de todos os cartões somados */
+    animation: rolarCarrossel 15s linear infinite; /* Animação de 30 segundos contínua */
+}
+
+/* Quando o utilizador passa o rato em cima, o carrossel pausa! */
+.carrossel-track:hover {
+    animation-play-state: paused;
+}
+
+/* O "Motor" da Animação */
+@keyframes rolarCarrossel {
+    0% {
+        transform: translateX(0); /* Começa no início */
+    }
+    100% {
+        transform: translateX(calc(-50% - 15px)); /* Rola exatamente até a metade da pista */
+    }
+}
+
+/* Ajuste importante no cartão para funcionar no carrossel */
+.produto-card {
+    width: 300px; /* Força o tamanho do cartão para ele não ser esmagado */
+    flex-shrink: 0; /* Impede que o cartão encolha */
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+/* Os estilos de Hover, H3, P e Botão do cartão que já tinhas continuam iguais abaixo... */
+
+/* --- ESTILOS DOS CARTÕES DE PRODUTO (UNIFICADO) --- */
+.produto-card {
+    width: 300px; /* Fundamental para o carrossel */
+    flex-shrink: 0; /* Fundamental para o carrossel */
+    background-color: var(--cor-branco);
+    border-radius: 12px;
+    overflow: hidden; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.10); 
+    transition: transform 0.3s ease, box-shadow 0.3s ease; 
+    display: flex;
+    flex-direction: column;
+}
+
+.produto-card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.produto-info {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Empurra o botão sempre para o fundo do cartão */
+}
+
+.produto-info h3 {
+    color: var(--cor-destaque);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.produto-info p {
+    color: var(--cor-texto);
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.4;
+}
+
+/* Botão Verde de Compra Direta */
+.btn-comprar {
+    margin-top: auto; /* Garante que o botão fica no fundo mesmo que o texto varie de tamanho */
+    background-color: #25D366; /* Cor oficial do WhatsApp */
+    color: var(--cor-branco);
+    padding: 12px;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: bold;
+    display: block;
+    text-align: center;
+    transition: background 0.3s;
+}
+
+.btn-comprar:hover {
+    background-color: #1ebe57; /* Verde mais escuro ao passar o rato */
+}
+
+.fundo-destaque {
+    background-color: hsl(339, 100%, 90%); 
+    width: 100%; /* Garante que a faixa vai de lado a lado */
+    padding: 40px 0; /* Dá um respiro em cima e em baixo */
+}
+/* --- GRID DO CARDÁPIO (RECUPERADO) --- */
+.galeria-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    justify-items: center; 
+    margin-top: 20px;
+}
+
+/* --- CONTATO E MAPA --- */
+.contato-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background-color: var(--cor-destaque);
+    color: var(--cor-branco);
+}
+
+/* --- RESPONSIVIDADE PARA TELEMÓVEIS (MOBILE) --- */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column; /* Coloca o menu por baixo do logo no telemóvel */
+    }
+    nav ul {
+        margin-top: 15px;
+        flex-wrap: wrap; /* Permite que os botões do menu desçam se faltar espaço */
+        justify-content: center;
+    }
+    .contato-container {
+        grid-template-columns: 1fr; /* O mapa e os botões ficam numa única coluna no telemóvel */
+    }
+}
